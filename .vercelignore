@@ -1,0 +1,22 @@
+# Skip documentation folder
+documentation/
+documentation/*
+
+# Skip markdown files
+master_persona.md
+indexcopy.html
+
+# Skip environment file (already ignored by default, but explicit)
+.env
+
+# Skip git files
+.git/
+.gitignore
+
+# Skip IDE files
+.vscode/
+.idea/
+
+# Skip OS files
+.DS_Store
+Thumbs.db

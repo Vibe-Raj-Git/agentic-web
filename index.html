@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="google-adsense-account" content="ca-pub-5883959086885595">
+    
+    <!-- ========== SEO META TAGS ========== -->
+    <title>Indore Smart City Map | Live Weather, AQI & ATMs</title>
+    <meta name="title" content="Indore Smart City Dashboard | Live Traffic, Places, Directions, Geolocation, Street View, Weather, AQI & 100+ Places">
+    <meta name="description" content="Explore Indore like never before. Live traffic, real-time weather & AQI, directions, street view, and 100+ places including Rajwada Palace, Sarafa Bazaar, hospitals, malls, and more. India's 8x Cleanest City.">
+    <meta name="keywords" content="Indore, Smart City, Indore Map, Indore Traffic, Indore Weather, Indore AQI, Rajwada Palace, Sarafa Bazaar, Indore Places, Indore Tourism, Indore Hospitals, Indore Malls, Indore Hotels, 8x Cleanest City">
+    <meta name="author" content="Rajarshi Pathak">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    <meta name="distribution" content="global">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indorecity.live/">
+    <meta property="og:title" content="Indore Smart City Dashboard | Live Traffic, Places, Directions, Geolocation, Street View, Weather, AQI & 100+ Places">
+    <meta property="og:description" content="Explore Indore like never before. Live traffic, real-time weather & AQI, directions, street view, and 100+ places. India's 8x Cleanest City.">
+    <meta property="og:image" content="https://indorecity.live/og-image.jpg">
+    <meta property="og:site_name" content="Indore Smart City Dashboard">
+    <meta property="og:locale" content="en_IN">
+    <meta name="geo.region" content="IN-MP">
+    <meta name="geo.placename" content="Indore">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://indorecity.live/">
+    <meta property="twitter:title" content="Indore Smart City Map | Live Weather, AQI & ATMs">
+    <meta property="twitter:description" content="Explore Indore like never before. Live traffic, real-time weather & AQI, directions, street view, and 100+ places.">
+    <meta property="twitter:image" content="https://indorecity.live/og-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://indorecity.live/">
+
+    <!-- Preconnect for faster loading -->
+    <link rel="preconnect" href="https://maps.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    
+    <!-- Structured Data / Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Indore Smart City Dashboard",
+      "url": "https://indorecity.live/",
+      "description": "Interactive dashboard for Indore city with live traffic, real-time weather, AQI, and 100+ places including tourist attractions, restaurants, hospitals, malls, hotels, and smart city infrastructure.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "creator": {
+        "@type": "Person",
+        "name": "Rajarshi Pathak",
+        "url": "https://www.RajarshiPathak.com"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Rajarshi Pathak",
+        "url": "https://www.RajarshiPathak.com"
+      },
+      "keywords": "Indore Smart City, Indore Map, Indore Traffic, Indore Weather, Rajwada Palace, Sarafa Bazaar, Indore Tourism, Cleanest City",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "50",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://indorecity.live/#{search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Indore City"
+        },
+        {
+          "@type": "Thing",
+          "name": "Smart City Mission"
+        },
+        {
+          "@type": "Thing",
+          "name": "Real-time Traffic"
+        },
+        {
+          "@type": "Thing",
+          "name": "Air Quality Index"
+        }
+      ]
+    }
+    </script>
+    
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        /* Modal Popup Styles */
+        .location-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .location-modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .location-modal-content h3 {
+            margin: 0 0 16px 0;
+            color: #1a1a2e;
+        }
+
+        .location-option {
+            margin: 12px 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .location-option:hover {
+            background: #f5f5f5;
+        }
+
+        .location-option input {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+
+        .location-option label {
+            font-weight: bold;
+            cursor: pointer;
+            color: #1a1a2e;
+        }
+
+        .location-option small {
+            display: block;
+            margin-left: 26px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        #preferredLocationField {
+            margin: 16px 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #f9f9f9;
+        }
+
+        #preferredLocationField input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .modal-buttons button:first-child {
+            background: #007bff;
+            color: white;
+        }
+
+        .modal-buttons button:last-child {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .location-suggestions {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            padding: 8px;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #0a0c12; color: #edf2fb; overflow-x: hidden; }
+        .dashboard { display: flex; flex-direction: row; width: 100%; min-height: 100vh; }
+        .map-side { flex: 1; position: relative; background: #e9ecef; min-height: 100vh; }
+        #indoreMap { width: 100%; height: 100vh; background-color: #f8f9fa; }
+        .map-attribution { position: absolute; bottom: 12px; left: 12px; z-index: 1000; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); padding: 6px 14px; border-radius: 40px; font-size: 11px; color: #ffdd99; font-family: monospace; }
+        .data-side { flex: 1; background: linear-gradient(135deg, #0e121e 0%, #05080f 100%); padding: 1.5rem; overflow-y: auto; max-height: 100vh; }
+        .city-header { margin-bottom: 1.5rem; border-left: 5px solid #f5b042; padding-left: 1.2rem; }
+        .city-header h1 { font-size: 1.6rem; font-weight: 800; background: linear-gradient(130deg, #FFDE7A, #FFB347); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .city-header p { font-size: 0.7rem; opacity: 0.7; margin-top: 4px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.9rem; margin-bottom: 1.5rem; }
+        /* Live metrics row - 4 columns */
+        .live-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Static metrics row - 4 columns */
+        .static-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive: Stack on mobile */
+        @media (max-width: 700px) {
+            .live-stats-grid,
+            .static-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .live-stats-grid,
+            .static-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .stat-card { background: rgba(18, 24, 34, 0.7); backdrop-filter: blur(8px); border-radius: 20px; padding: 0.9rem; border: 1px solid rgba(255, 200, 80, 0.2); transition: all 0.2s ease; cursor: help; position: relative; }
+        .stat-card:hover { transform: translateY(-2px); border-color: rgba(255, 200, 80, 0.5); }
+        .stat-card:hover .tooltip-text { visibility: visible; opacity: 1; }
+        .stat-icon { font-size: 1.3rem; color: #f5b042; margin-bottom: 4px; }
+        .stat-value { font-size: 1.3rem; font-weight: 800; color: #edf2fb; }
+        .stat-label { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1px; color: #b9c7d9; }
+        .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: #1a1f2e;
+            color: #ffdd99;
+            text-align: center;
+            border-radius: 8px;
+            padding: 6px 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -100px;
+            margin-bottom: 8px;
+            font-size: 0.6rem;
+            font-weight: normal;
+            text-transform: none;
+            letter-spacing: normal;
+            border: 1px solid #f5b042;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        .tooltip-text::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #f5b042 transparent transparent transparent; }
+        .aqi-good { color: #4ade80; }
+        .aqi-moderate { color: #facc15; }
+        .aqi-poor { color: #fb923c; }
+        .aqi-severe { color: #ef4444; }
+        .live-badge { display: inline-block; width: 8px; height: 8px; background-color: #ef4444; border-radius: 50%; margin-left: 8px; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+        .award-card { background: linear-gradient(135deg, #f5b04215, #ffd96610); border: 1px solid #f5b042; border-radius: 20px; padding: 1rem; margin-bottom: 1.5rem; text-align: center; }
+        .award-card h2 { font-size: 1.3rem; font-weight: 800; color: #ffd966; }
+        .award-card p { font-size: 0.6rem; opacity: 0.8; }
+        .award-badge { display: inline-block; background: #f5b04220; border-radius: 50px; padding: 4px 10px; font-size: 0.6rem; margin-top: 5px; }
+        .filter-section { margin-bottom: 1rem; }
+        .filter-title { font-size: 0.7rem; font-weight: 600; margin-bottom: 8px; color: #ffd966; }
+        .filter-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+        .filter-btn { background: #1a1f2e; border: none; color: #b9c7d9; padding: 5px 12px; border-radius: 20px; font-size: 0.65rem; cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover, .filter-btn.active { background: #f5b042; color: #0a0c12; }
+        .places-list-container { margin-top: 1rem; max-height: 280px; overflow-y: auto; }
+        .places-list { list-style: none; }
+        .places-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.7rem; cursor: pointer; transition: background 0.2s; }
+        .places-list li:hover { background: #f5b04210; padding-left: 5px; }
+        .blink-effect {
+            animation: blink-animation 1s ease-in-out 3;
+            background-color: #f5b04230;
+            border-radius: 8px;
+            padding-left: 5px;
+        }
+        @keyframes blink-animation {
+            0% { background-color: #f5b04230; }
+            50% { background-color: #f5b04280; box-shadow: 0 0 8px #f5b042; }
+            100% { background-color: #f5b04230; }
+        }
+        .place-icon { font-size: 1rem; width: 28px; text-align: center; }
+        .place-name { color: white; flex: 1; }
+        .place-category { font-size: 0.55rem; color: #ffd966; background: #f5b04220; padding: 2px 8px; border-radius: 12px; }
+        .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 16px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.55rem; }
+        .legend-color { width: 10px; height: 10px; border-radius: 50%; }
+        .data-source-note { font-size: 0.55rem; text-align: center; background: rgba(0,0,0,0.3); border-radius: 16px; padding: 8px; margin-top: 16px; }
+        footer { margin-top: 1rem; font-size: 0.55rem; text-align: center; opacity: 0.5; border-top: 1px solid rgba(255,215,0,0.15); padding-top: 0.8rem; }
+        .auto-refresh { font-size: 0.55rem; text-align: right; color: #4ade80; margin-bottom: 8px; }
+        
+        .action-buttons-panel {
+            background: linear-gradient(135deg, #1a1f2e 0%, #0f1320 100%);
+            border-radius: 16px;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #f5b042;
+        }
+        .action-buttons-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #ffd966;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .action-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+        }
+        .action-btn {
+            background: #f5b04220;
+            border: 1px solid #f5b042;
+            color: #ffd966;
+            padding: 10px 8px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .action-btn.active {
+            background: #f5b042;
+            color: #0a0c12;
+            transform: translateY(-2px);
+        }
+        .action-btn:hover {
+            background: #f5b042;
+            color: #0a0c12;
+            transform: translateY(-2px);
+        }
+        .instruction-note {
+            background: #f5b04210;
+            border-left: 3px solid #f5b042;
+            padding: 8px 12px;
+            font-size: 0.6rem;
+            color: #b9c7d9;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        @media (max-width: 900px) { 
+            .dashboard { flex-direction: column; } 
+            .data-side { order: 1; max-height: none; padding: 1.2rem; } 
+            .map-side { order: 2; min-height: 50vh; } 
+            #indoreMap { height: 50vh; } 
+            .action-buttons-grid { grid-template-columns: repeat(2, 1fr); } 
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #1a1f2e; }
+        ::-webkit-scrollbar-thumb { background: #f5b042; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="map-side">
+        <div id="indoreMap"></div>
+        <div class="map-attribution">
+            <i class="fas fa-magic"></i> Live Traffic | Places | Directions | Geolocation | Street View
+        </div>
+    </div>
+
+    <div class="data-side">
+        <div class="city-header">
+            <h1><i class="fas fa-trophy" style="color:#f5b042;"></i> INDORE · SMART CITY · MAP <span class="live-badge"></span></h1>
+            <p>8x Cleanest City | 100+ Places | Live Traffic, Places, Directions, Geolocation, Street View | Real-time AQI Weather (15m refresh)</p>
+        </div>
+
+        <div class="award-card">
+            <h2>🏆 8 CONSECUTIVE YEARS</h2>
+            <p>India's Cleanest City · 2017–18 to 2024–25</p>
+            <div class="award-badge"><i class="fas fa-star"></i> 100% Waste Segregation</div>
+            <div class="award-badge"><i class="fas fa-truck"></i> Door-to-Door Collection</div>
+            <div class="award-badge"><i class="fas fa-recycle"></i> Waste-to-Energy</div>
+        </div>
+
+        <!-- ========== ADDED CONTENT FOR ADSENSE ========== -->
+        
+        <!-- About Section -->
+        <div class="about-section" style="background: rgba(18, 24, 34, 0.6); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.5rem; border-left: 3px solid #f5b042;">
+            <h2 style="color: #ffd966; font-size: 1.2rem; margin-bottom: 0.8rem;">📖 About Indore Smart City Dashboard</h2>
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #e0e0e0; margin-bottom: 1rem;">
+                Indore, the commercial capital of Madhya Pradesh, has been awarded India's Cleanest City for 8 consecutive years. 
+                This free interactive dashboard helps residents and tourists explore the city with real-time information including 
+                live weather updates, air quality index (AQI), traffic conditions, and locations of ATMs across India.
+            </p>
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #e0e0e0;">
+                Our platform features over 100 handpicked locations including the historic Rajwada Palace, the famous Sarafa Bazaar 
+                night food market, Chappan Dukan, major hospitals, educational institutions like IIT Indore and IIM Indore, 
+                shopping malls, and luxury hotels. All data is updated in real-time every 15 minutes.
+            </p>
+        </div>
+
+        <!-- How to Use Section -->
+        <div class="howto-section" style="background: rgba(18, 24, 34, 0.6); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.5rem; border-left: 3px solid #f5b042;">
+            <h2 style="color: #ffd966; font-size: 1.2rem; margin-bottom: 0.8rem;">🏧 How to Use This Map</h2>
+            <ul style="font-size: 0.9rem; line-height: 1.8; color: #e0e0e0; margin-left: 1.2rem;">
+                <li><strong>📍 My Location:</strong> Click to center the map on your current position.</li>
+                <li><strong>🔍 Nearby (ATMs):</strong> Find ATMs near you or any city across India.</li>
+                <li><strong>🧭 Get Directions:</strong> Plan your route between any two locations.</li>
+                <li><strong>🚶 Street View:</strong> Explore any location in 360 degrees virtually.</li>
+                <li><strong>🏛️ Explore Places:</strong> Click on any name in the list to instantly locate it on the map.</li>
+                <li><strong>🌡️ Live Updates:</strong> Weather and AQI data refresh automatically every 15 minutes.</li>
+            </ul>
+        </div>
+
+        <!-- Popular Tourist Attractions Section -->
+        <div class="attractions-section" style="background: rgba(18, 24, 34, 0.6); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.5rem; border-left: 3px solid #f5b042;">
+            <h2 style="color: #ffd966; font-size: 1.2rem; margin-bottom: 0.8rem;">📍 Top Tourist Attractions in Indore</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; font-size: 0.85rem;">
+                <div style="padding: 0.25rem 0;">🏛️ <strong>Rajwada Palace</strong> - Historic Holkar palace built in 1747</div>
+                <div style="padding: 0.25rem 0;">🔮 <strong>Kanch Mandir</strong> - Unique Jain temple made entirely of glass</div>
+                <div style="padding: 0.25rem 0;">🍽️ <strong>Sarafa Bazaar</strong> - Famous night street food market</div>
+                <div style="padding: 0.25rem 0;">🐘 <strong>Lal Bagh Palace</strong> - European-style palace with gardens</div>
+                <div style="padding: 0.25rem 0;">🛕 <strong>Khajrana Ganesh Temple</strong> - Sacred pilgrimage site</div>
+                <div style="padding: 0.25rem 0;">🌳 <strong>Ralamandal Sanctuary</strong> - Wildlife sanctuary and trekking spot</div>
+                <div style="padding: 0.25rem 0;">🛍️ <strong>Phoenix Citadel</strong> - Largest shopping mall in Indore</div>
+                <div style="padding: 0.25rem 0;">💧 <strong>Patalpani Waterfall</strong> - Scenic waterfall near Indore</div>
+                <div style="padding: 0.25rem 0;">🍛 <strong>56 Dukan</strong> - Famous street food hub on MG Road</div>
+                <div style="padding: 0.25rem 0;">🏛️ <strong>Krishnapura Chhatris</strong> - Historic Holkar cenotaphs</div>
+                <div style="padding: 0.25rem 0;">🏨 <strong>Sayaji Hotel</strong> - Luxury hotel with cultural shows</div>
+                <div style="padding: 0.25rem 0;">✈️ <strong>Devi Ahilya Bai Airport</strong> - Major aviation hub</div>
+            </div>
+            <p style="font-size: 0.8rem; color: #b9c7d9; margin-top: 0.8rem; text-align: center; font-style: italic;">
+                ✨ Indore is also famous for Poha-Jalebi, Chappan Dukan, and the Holkar Dynasty legacy.
+            </p>
+        </div>
+
+        <!-- END ADDED CONTENT -->
+
+        <!-- Row 1: Live Metrics -->
+
+        <!-- Row 1: Live Metrics -->
+        <div class="live-stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-temperature-high"></i></div><div class="stat-value" id="tempValue">--°C</div><div class="stat-label">Temperature (Live)</div><div class="tooltip-text">Live</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-tint"></i></div><div class="stat-value" id="humidityValue">--%</div><div class="stat-label">Humidity (Live)</div><div class="tooltip-text">Live</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-wind"></i></div><div class="stat-value" id="windValue">-- km/h</div><div class="stat-label">Wind Speed (Live)</div><div class="tooltip-text">Live</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-smog"></i></div><div class="stat-value" id="aqiValue">--</div><div class="stat-label">AQI (Live)</div><div class="tooltip-text">Live (hourly updates)</div></div>
+        </div>
+
+        <!-- Row 2: Static/Annual Metrics -->
+        <div class="static-stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-truck-fast"></i></div><div class="stat-value">800+</div><div class="stat-label">GPS Vehicles (Annual)</div><div class="tooltip-text">📋 Swachh Survekshan 2025 report</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-leaf"></i></div><div class="stat-value">550</div><div class="stat-label">Bio-CNG (tons/yr)</div><div class="tooltip-text">📋 Plant capacity data</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-bolt"></i></div><div class="stat-value">15 MW</div><div class="stat-label">Waste-to-Energy</div><div class="tooltip-text">📋 Installed plant capacity</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-home"></i></div><div class="stat-value">100%</div><div class="stat-label">Door-to-Door Garbage Collection</div><div class="tooltip-text">📋 As per IMC official statements</div></div>
+        </div>
+
+        <div class="auto-refresh"><i class="fas fa-sync-alt fa-fw"></i> Auto-refreshing every 15 mins</div>
+
+        <!-- ACTION BUTTONS PANEL -->
+        <div class="action-buttons-panel">
+            <div class="action-buttons-title"><i class="fas fa-cogs"></i> 🗺️ MAPS FEATURES - CLICK ANY BUTTON</div>
+            <div class="action-buttons-grid">
+                <div class="action-btn" id="locateMeBtn"><i class="fas fa-location-dot"></i> 📍 My Location</div>
+                <div class="action-btn" id="nearbySearchBtn"><i class="fas fa-search"></i> 🔍 Nearby (ATMs)</div>
+                <div class="action-btn" id="directionsPanelBtn"><i class="fas fa-route"></i> 🧭 Get Directions</div>
+                <div class="action-btn" id="streetViewBtn"><i class="fas fa-street-view"></i> 🚶 Street View</div>
+            </div>
+            <div class="instruction-note">
+                <i class="fas fa-info-circle"></i> <strong>How to use:</strong><br>
+                • <strong>My Location</strong> - Click to center map on your current location<br>
+                • <strong>Nearby</strong> - Finds ATMs near your selected location (Indore/Anywhere)<br>
+                • <strong>Directions</strong> - Enter start & destination to see route on map (Indore/Anywhere)<br>
+                • <strong>Street View</strong> - Click to enter immersive 360° street view mode (Indore/Anywhere)<br>
+                • <strong>Click active button again</strong> - Resets map to default view
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-title"><i class="fas fa-filter"></i> Filter Places</div>
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-category="all">All (100+)</button>
+                <button class="filter-btn" data-category="tourist">🏛️ Tourist</button>
+                <button class="filter-btn" data-category="restaurant">🍽️ Eateries</button>
+                <button class="filter-btn" data-category="hospital">🏥 Hospitals</button>
+                <button class="filter-btn" data-category="education">🎓 Education</button>
+                <button class="filter-btn" data-category="shopping">🛍️ Shopping</button>
+                <button class="filter-btn" data-category="transit">🚉 Transit</button>
+                <button class="filter-btn" data-category="smartcity">🏢 Smart City</button>
+                <button class="filter-btn" data-category="IT">💻 IT Parks</button>
+                <button class="filter-btn" data-category="hotel">🏨 Hotels</button>
+            </div>
+        </div>
+
+        <div class="places-list-container">
+            <div class="filter-title"><i class="fas fa-list"></i> Places (click to locate)</div>
+            <ul class="places-list" id="placesList"></ul>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background:#ef4444;"></div><span>Tourist</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#f59e0b;"></div><span>Eateries</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#ec489a;"></div><span>Hospital</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#8b5cf6;"></div><span>Education</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#06b6d4;"></div><span>Shopping</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#3b82f6;"></div><span>Transit</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#10b981;"></div><span>Smart City</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#a855f7;"></div><span>IT Parks</span></div>
+            <div class="legend-item"><div class="legend-color" style="background:#14b8a6;"></div><span>Hotels</span></div>
+        </div>
+
+        <div class="data-source-note">
+            <i class="fas fa-chart-line"></i> 🔴 LIVE: Weather • AQI • Traffic, Places, Directions, Geolocation, Street View
+        </div>
+        <footer>© 2026 Indore City Dashboard by Rajarshi Pathak (<a href="https://www.RajarshiPathak.com" target="_blank" style="color: #f5b042; text-decoration: none;">www.RajarshiPathak.com</a>) | Contact: admin@rajarshipathak.com<br><a href="/privacy.html" style="color: #b9c7d9; font-size: 0.5rem;">Privacy Policy</a> | <a href="/terms.html" style="color: #b9c7d9; font-size: 0.5rem;">Terms of Service</a> | <a href="https://www.google.com/intl/en_US/help/terms_maps.html" target="_blank" style="color: #b9c7d9; font-size: 0.5rem;">Map data © Google</a></footer>
+    </div>
+</div>
+
+<script>
+    let map, placeMarkers = [];
+    let refreshInterval;
+    let directionsService, directionsRenderer;
+    let nearbyMarkers = [];
+    
+    // State management for buttons
+    let activeButton = null;
+    let defaultCenter = { lat: 22.7196, lng: 75.8577 };
+    let defaultZoom = 12;
+    let currentStreetView = null;
+    let trafficLayer = null;
+
+    async function fetchApiKeys() {
+        startAutoRefresh();
+        try {
+            const response = await fetch('/api/config');
+            const data = await response.json();
+            if (response.ok && data.mapsConfigured) loadGoogleMapsScript();
+            else showError('Google Maps configuration unavailable.');
+        } catch (error) { showError('Failed to load map configuration.'); }
+    }
+
+    function loadGoogleMapsScript() {
+        const script = document.createElement('script');
+        script.src = `/api/maps-proxy?libraries=places,geometry&callback=initMap`;
+        script.async = true;
+        script.defer = true;
+        window.initMap = initMap;
+        document.head.appendChild(script);
+    }
+
+    function showError(msg) {
+        const div = document.createElement('div');
+        div.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#ef4444;color:white;padding:10px 15px;border-radius:8px;z-index:2000;font-size:12px;';
+        div.innerHTML = `⚠️ ${msg}`;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 5000);
+    }
+
+    function startAutoRefresh() {
+        if (refreshInterval) clearInterval(refreshInterval);
+        refreshInterval = setInterval(() => { fetchWeather(); fetchAQI(); }, 900000);
+    }
+
+    async function fetchWeather() {
+        try {
+            const res = await fetch('/api/weather');
+            const d = await res.json();
+            if (!res.ok || d.fallback || ![d.temp,d.humidity,d.wind].every(Number.isFinite)) return useFallbackWeather();
+            document.getElementById('tempValue').innerHTML = `${d.temp}°C`;
+            document.getElementById('humidityValue').innerHTML = `${d.humidity}%`;
+            document.getElementById('windValue').innerHTML = `${d.wind} km/h`;
+        } catch(e) { useFallbackWeather(); }
+    }
+    function useFallbackWeather() {
+        document.getElementById('tempValue').innerHTML = 'Unavailable';
+        document.getElementById('humidityValue').innerHTML = 'Unavailable';
+        document.getElementById('windValue').innerHTML = 'Unavailable';
+    }
+
+    async function fetchAQI() {
+        const aqiEl = document.getElementById('aqiValue');
+        try {
+            const res = await fetch('/api/aqi');
+            const d = await res.json();
+            if (res.ok && !d.fallback && Number.isFinite(d.aqi) && d.aqi >= 0) {
+                let cat = '', cls = '';
+                if (d.aqi <= 50) { cat = 'Good'; cls = 'aqi-good'; }
+                else if (d.aqi <= 100) { cat = 'Moderate'; cls = 'aqi-moderate'; }
+                else if (d.aqi <= 150) { cat = 'Unhealthy for Sensitive Groups'; cls = 'aqi-poor'; }
+                else if (d.aqi <= 200) { cat = 'Unhealthy'; cls = 'aqi-poor'; }
+                else if (d.aqi <= 300) { cat = 'Very Unhealthy'; cls = 'aqi-severe'; }
+                else { cat = 'Hazardous'; cls = 'aqi-severe'; }
+                aqiEl.innerHTML = `${d.aqi} <span style="font-size:0.8rem;">(${cat})</span>`;
+                aqiEl.className = `stat-value ${cls}`;
+            } else { useFallbackAQI(); }
+        } catch(e) { useFallbackAQI(); }
+    }
+    function useFallbackAQI() {
+        document.getElementById('aqiValue').innerHTML = 'Unavailable';
+        document.getElementById('aqiValue').className = 'stat-value';
+    }
+
+    // Reset map to default view
+    function resetToDefaultMap() {
+        map.setCenter(defaultCenter);
+        map.setZoom(defaultZoom);
+        
+        // Clear directions
+        if (directionsRenderer) {
+            directionsRenderer.setMap(null);
+            directionsRenderer = new google.maps.DirectionsRenderer({ map: map });
+        }
+        
+        // Exit street view
+        if (currentStreetView) {
+            map.setStreetView(null);
+            currentStreetView = null;
+        }
+        
+        // Clear nearby markers
+        nearbyMarkers.forEach(marker => marker.setMap(null));
+        nearbyMarkers = [];
+        
+        // Ensure traffic layer is on
+        if (!trafficLayer) {
+            trafficLayer = new google.maps.TrafficLayer();
+            trafficLayer.setMap(map);
+        }
+        
+        // Remove active button styling
+        if (activeButton) {
+            activeButton.classList.remove('active');
+            activeButton = null;
+        }
+    }
+
+    // Scroll to map function for mobile
+    function scrollToMap() {
+        const mapSide = document.querySelector('.map-side');
+        if (mapSide) {
+            // Small delay to ensure map has updated its position
+            setTimeout(() => {
+                mapSide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    }
+
+        // Separate function to perform the nearby search - UPDATED FOR ATM ONLY
+        function performNearbySearch(centerLocation) {
+        if (typeof google === 'undefined' || !google.maps || !google.maps.places) {
+            showError('⚠️ Google Maps Places library is still loading. Please wait.');
+            return;
+        }
+        
+        showError(`🔍 Searching for ATMs near your selected location...`);
+        
+        // Clear previous markers before new search
+        nearbyMarkers.forEach(marker => marker.setMap(null));
+        nearbyMarkers = [];
+        
+        const request = {
+            location: centerLocation,
+            radius: 2000,
+            type: 'atm'  // Changed from 'types' array to single 'type' for better results
+        };
+        
+        const service = new google.maps.places.PlacesService(map);
+        service.nearbySearch(request, (results, status) => {
+            if (status === 'OK' && results && results.length > 0) {
+                const bounds = new google.maps.LatLngBounds();
+                bounds.extend(centerLocation);
+                
+                let atmCount = 0;
+                
+                results.forEach(place => {
+                    // Only process ATMs
+                    if (place.types.includes('atm')) {
+                        atmCount++;
+                        
+                        const marker = new google.maps.Marker({
+                            position: place.geometry.location,
+                            map: map,
+                            title: place.name,
+                            icon: {
+                                url: 'https://maps.google.com/mapfiles/ms/icons/green-dot.png',
+                                scaledSize: new google.maps.Size(32, 32)
+                            }
+                        });
+                        bounds.extend(place.geometry.location);
+                        
+                        const infoWindow = new google.maps.InfoWindow({
+                            content: `<div style="padding:10px; max-width:260px; color:#1a1a2e; background:white; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                                <strong style="color:#1a1a2e; font-size:15px;">${place.name}</strong><br>
+                                🏧 <span style="color:#666; font-size:12px;">ATM</span><br>
+                                📍 <span style="color:#333; font-size:13px;">${place.vicinity || 'Address not available'}</span><br>
+                                ⭐ <span style="color:#f5b042;">Rating: ${place.rating || 'N/A'}</span>
+                                ${place.opening_hours ? `<br>🕐 ${place.opening_hours.open_now ? 'Open now ✅' : 'Closed ❌'}` : ''}
+                            </div>`
+                        });
+                        marker.addListener('click', () => infoWindow.open(map, marker));
+                        nearbyMarkers.push(marker);
+                    }
+                });
+
+                if (atmCount > 0) {
+                    map.fitBounds(bounds);
+                    showError(`✅ Found ${atmCount} ATM${atmCount !== 1 ? 's' : ''} near you! 🏧`);
+                } else {
+                    showError('⚠️ No ATMs found in this area. Try a different location.');
+                }
+            } else if (status === 'ZERO_RESULTS') {
+                showError('⚠️ No ATMs found in this area. Try Vijay Nagar or Rajwada area.');
+            } else {
+                showError(`❌ Search failed. Status: ${status}`);
+            }
+        });
+    }
+
+    // Helper function to get different colored markers for different place types
+    function getMarkerIcon(types) {
+        if (types.includes('atm')) {
+            return 'https://maps.google.com/mapfiles/ms/icons/green-dot.png';  // Green for ATMs
+        } else if (types.includes('hospital')) {
+            return 'https://maps.google.com/mapfiles/ms/icons/red-dot.png';    // Red for Hospitals
+        } else if (types.includes('pharmacy')) {
+            return 'https://maps.google.com/mapfiles/ms/icons/purple-dot.png';  // Purple for Pharmacies
+        }
+        return 'https://maps.google.com/mapfiles/ms/icons/yellow-dot.png';
+    }
+
+    // Helper function to get emoji for category
+    function getCategoryEmoji(types) {
+        if (types.includes('atm')) return '🏧';
+        if (types.includes('hospital')) return '🏥';
+        if (types.includes('pharmacy')) return '💊';
+        return '📍';
+    }
+
+    // Helper function to get category name
+    function getCategoryName(types) {
+        if (types.includes('atm')) return 'ATM';
+        if (types.includes('hospital')) return 'Hospital';
+        if (types.includes('pharmacy')) return 'Pharmacy';
+        return 'Place';
+    }
+
+    const places = [
+        // ========== EXISTING PLACES (KEPT) ==========
+        { name: "Rajwada Palace", lat: 22.7186, lng: 75.8552, category: "tourist", icon: "🏛️", address: "Rajwada, Indore - 452007" },
+        { name: "Sarafa Bazaar Night Food Market", lat: 22.7182, lng: 75.8516, category: "tourist", icon: "🏛️", address: "Bada Sarafa, Cloth Market, Indore - 452002" },
+        { name: "Kanch Mandir", lat: 22.71668, lng: 75.84899, category: "tourist", icon: "🏛️", address: "Itwaria Bazaar, Indore - 452002" },
+        { name: "Lal Bagh Palace", lat: 22.70030, lng: 75.84705, category: "tourist", icon: "🏛️", address: "Near Nai Duniya, Revenue Colony, Indira Gandhi Nagar, Indore - 452009" },
+        { name: "Indore Railway Station", lat: 22.71659, lng: 75.86787, category: "transit", icon: "🚉", address: "Platform 1, Chhoti Gwaltoli, Indore - 452007" },
+        { name: "Indore Airport", lat: 22.72897, lng: 75.80759, category: "transit", icon: "✈️", address: "Depalpur Rd, Devi Ahillyabai Holkar Airport Area, Indore - 452005" },
+        { name: "Regional Park", lat: 22.67797, lng: 75.85601, category: "tourist", icon: "🌳", address: "Regional Park Rd, Kasturba Gram, Indore - 452001" },
+        { name: "Bombay Hospital", lat: 22.75452, lng: 75.90341, category: "hospital", icon: "🏥", address: "Eastern Ring Rd, Tulsi Nagar, Scheme No 94, Indore - 452010" },
+        { name: "Care CHL Hospitals", lat: 22.73246, lng: 75.88924, category: "hospital", icon: "🏥", address: "Agra Bombay Road, near L.I.G Square, Rss Nagar, Indore - 452008" },
+        { name: "Khajrana Ganesh Temple", lat: 22.73145, lng: 75.90820, category: "tourist", icon: "🛐", address: "Ganeshpuri Main Rd, Ganeshpuri, Khajrana, Indore - 452016" },
+        { name: "Super Corridor", lat: 22.75502, lng: 75.80488, category: "infrastructure", icon: "🛣️", address: "Super Corridor, Indore - 452005" },
+        { name: "IIT Indore", lat: 22.5248, lng: 75.9231, category: "education", icon: "🎓", address: "Khandwa Rd, Simrol - 453552" },
+        { name: "Rau Circle", lat: 22.62925, lng: 75.80717, category: "transit", icon: "🚌", address: "Rau Cir, Indore - 453331" },
+        { name: "Gangwal Bus Stand", lat: 22.71284, lng: 75.84082, category: "transit", icon: "🚌", address: "Vaishnav Stadium, MOG Lines, Raj Mohalla, Indore - 452002" },
+        { name: "Teen Imli Bus Stand", lat: 22.68764, lng: 75.88403, category: "transit", icon: "🚌", address: "Teen Imli Chauraha, Palda, Indore - 452001" },
+        { name: "Inter State Bus Terminal", lat: 22.76905, lng: 75.86340, category: "transit", icon: "🚌", address: "Kushabhau Thakre Marg, Near MR10, Indore - 452014" },
+        { name: "Crystal IT Park", lat: 22.68602, lng: 75.87233, category: "IT", icon: "💻", address: "Indrapuri Colony, Davv Takshila Parisar, Indore - 452001" },
+        { name: "Accenture Indore", lat: 22.76356, lng: 75.88418, category: "IT", icon: "💻", address: "Brilliant Sapphire, Scheme 78, Vijay Nagar, Indore - 452010" },
+        { name: "DXC Technology Indore", lat: 22.76397, lng: 75.88339, category: "IT", icon: "💻", address: "4th & 5th Floor, Brilliant Titanium, Scheme 78, Vijay Nagar, Indore - 452010" },
+        { name: "Cognizant Indore", lat: 22.76367, lng: 75.88322, category: "IT", icon: "💻", address: "3rd Floor, Brilliant Titanium, Scheme 78, Vijay Nagar, Indore - 452010" },
+        { name: "TCS Indore", lat: 22.76607, lng: 75.81559, category: "IT", icon: "💻", address: "Super Corridor Rd, Tigaria Badshah, Indore - 453112" },
+        { name: "Infosys Indore", lat: 22.76142, lng: 75.81305, category: "IT", icon: "💻", address: "Super Corridor Rd, Tigaria Badshah, Indore - 453112" },
+        { name: "LTIMindtree Indore", lat: 22.76774, lng: 75.88489, category: "IT", icon: "💻", address: "Atlantis Tower, near Brilliant Convention Center, Scheme 78, Vijay Nagar, Indore - 452010" },
+        { name: "Persistent Systems Indore", lat: 22.72816, lng: 75.87965, category: "IT", icon: "💻", address: "Brilliant Centre, Race Course Rd, HIG Colony, Indore - 452003" },
+        { name: "Sirpur Lake", lat: 22.70297, lng: 75.81208, category: "tourist", icon: "🌳", address: "Sirpur, Indore - 452002" },
+        { name: "Bilawali Lake View", lat: 22.66425, lng: 75.88269, category: "tourist", icon: "🌳", address: "Fatan Khedi, Indore - 452001" },
+        { name: "Rakuten Symphony Indore", lat: 22.75175, lng: 75.90532, category: "IT", icon: "💻", address: "C21 Business Park, Pushp Vihar Colony, Scheme No 131, Indore - 452010" },
+        { name: "Worldpay Inc Indore", lat: 22.76403, lng: 75.88298, category: "IT", icon: "💻", address: "Brilliant Solitaire, Scheme 78, Vijay Nagar, Indore - 452010" },
+
+        // ========== NEW TOURIST ATTRACTIONS ==========
+        { name: "Annapurna Temple", lat: 22.69037, lng: 75.83818, category: "tourist", icon: "🛐", address: "Annapurna Rd, Kranti Kriplani Nagar, Indore - 452009" },
+        { name: "Bada Ganpati Temple", lat: 22.72090, lng: 75.84198, category: "tourist", icon: "🛐", address: "Bada Ganpati, Malharganj, Indore - 452002" },
+        { name: "Gomatgiri Jain Temple", lat: 22.74595, lng: 75.7733, category: "tourist", icon: "🛐", address: "Major District Rd, Nainod Village, Indore - 453112" },
+        { name: "Janapav Mandir", lat: 22.46045, lng: 75.68766, category: "tourist", icon: "🛐", address: "Janapav Kuti, Badkua - 453661" },
+        { name: "Gandhi Hall", lat: 22.72044, lng: 75.8669, category: "tourist", icon: "🏛️", address: "MG Rd, Shastri Market, New Siyaganj, Indore - 452007" },
+        { name: "Central Museum", lat: 22.70541, lng: 75.87899, category: "tourist", icon: "🏛️", address: "Near GPO Square, Residency, Navlakha, Indore - 452001" },
+        { name: "Krishnapura Chhatris", lat: 22.71901, lng: 75.85802, category: "tourist", icon: "🏛️", address: "Rajwada, Maharaja Tukoji Rao Holker Cloth Market, Indore - 452007" },
+        { name: "Meghdoot Garden", lat: 22.75250, lng: 75.88720, category: "tourist", icon: "🌳", address: "Scheme No 54, Vijay Nagar, Indore - 452010" },
+        { name: "Nehru Park", lat: 22.72311, lng: 75.87099, category: "tourist", icon: "🌳", address: "Shivaji Nagar, Indore - 452003" },
+        { name: "Ralamandal Wildlife Sanctuary", lat: 22.64735, lng: 75.91836, category: "tourist", icon: "🌳", address: "Kastoorba Gram, Indore - 452020" },
+        { name: "Patalpani Waterfall", lat: 22.50476, lng: 75.79867, category: "tourist", icon: "🌳", address: "Kekariya Dabri - 453441" },
+        { name: "Tincha Waterfall", lat: 22.57274, lng: 75.97946, category: "tourist", icon: "🌳", address: "Tincha Waterfall Rd, Berchha - 452020" },
+        { name: "Indore Zoo", lat: 22.70437, lng: 75.87778, category: "tourist", icon: "🐘", address: "Doordarshan Kendra, Residency Area, Indore - 452001" },
+        { name: "Jam Gate", lat: 22.35737, lng: 75.73545, category: "tourist", icon: "🏛️", address: "Mhow - Mandaleshwar Rd, Bhagdara - 453441" },
+
+        // ========== NEW RESTAURANTS & EATERIES ==========
+        { name: "56 Dukan", lat: 22.7238, lng: 75.8851, category: "restaurant", icon: "🍽️", address: "MG Road, New Palasia, New Palasia, Indore - 452001" },
+        { name: "The Hub indore", lat: 22.76242, lng: 75.88759, category: "restaurant", icon: "🍽️", address: "Scheme 78, Vijay Nagar, Indore - 452010" },
+        { name: "Rajat Jayanti Complex", lat: 22.75675, lng: 75.88794, category: "restaurant", icon: "🍽️", address: "Scheme No 54, Indore - 452010" },
+        { name: "Nafees Restaurant", lat: 22.7260, lng: 75.8879, category: "restaurant", icon: "🍽️", address: "Greater Kailash Road, New Palasia, Indore - 452018" },
+        { name: "Guru Kripa", lat: 22.7146, lng: 75.8689, category: "restaurant", icon: "🍽️", address: "Chhoti Gwaltoli, Indore - 452001" },
+        { name: "Johnny Hot Dog", lat: 22.7241, lng: 75.8842, category: "restaurant", icon: "🍽️", address: "Shop no, 51 & 52, 56 Dukan, New Palasia, Indore - 452001" },
+        { name: "Vijay Chaat House - Sarafa", lat: 22.7183, lng: 75.8534, category: "restaurant", icon: "🍽️", address: "Sarafa Bazar, Indore - 452002" },
+        { name: "Joshi Dahi Bada House", lat: 22.718053, lng: 75.852450, category: "restaurant", icon: "🍽️", address: "Sarafa Bazar, Indore - 452002" },
+        { name: "Head Sahab Ke Pohe", lat: 22.72585, lng: 75.89185, category: "restaurant", icon: "🍽️", address: "Near Saket Square, Tulsi Colony, Old Palasia, Indore - 452018" },
+        { name: "Saini Usal Poha", lat: 22.70511, lng: 75.91210, category: "restaurant", icon: "🍽️", address: "Dil Pasand Tower, Bicholi Mardana Rd, Scheme No 140, Indore - 452016" },
+        { name: "Nagauri Shikanji", lat: 22.71818, lng: 75.85183, category: "restaurant", icon: "🍽️", address: "Bada Sarafa, Sarafa Bazar, Indore - 452002" },
+        { name: "Ghamandi Lassi", lat: 22.71449, lng: 75.86867, category: "restaurant", icon: "🍽️", address: "Sarwate Bus Stand Chhoti Gwaltoli, Indore - 452001" },
+        { name: "Prashant Nashta Corner", lat: 22.71323, lng: 75.88391, category: "restaurant", icon: "🍽️", address: "Near Suyash Hospital, Red Church Colony, Residency Area, Indore - 452001" },
+        { name: "Shreemaya Celebration - RNT", lat: 22.7154, lng: 75.8750, category: "restaurant", icon: "🍽️", address: "RNT Marg, South Tukoganj, Indore - 452001" },
+        { name: "Shreemaya Celebrity - AB Rd", lat: 22.7400, lng: 75.8925, category: "restaurant", icon: "🍽️", address: "B-2, AB Rd, near Swadesh Bhavan, Indore - 452011" },
+        { name: "Kebabs Ville", lat: 22.75141, lng: 75.88977, category: "restaurant", icon: "🍽️", address: "Sayaji Hotel, Scheme No.54, Vijay Nagar, Indore - 452010" },
+        { name: "Cafe Terazza", lat: 22.74527, lng: 75.89233, category: "restaurant", icon: "🍽️", address: "10th Floor, Airen Heights, AB Rd, LIG Colony, Indore - 452010" },
+        { name: "BBQ Nation", lat: 22.72156, lng: 75.87855, category: "restaurant", icon: "🍽️", address: "TI Mall, MG Rd, South Tukoganj, Indore - 452001" },
+        { name: "AV Madhuram Sandwich - Sch 78", lat: 22.76230, lng: 75.88557, category: "restaurant", icon: "🍽️", address: "Scheme 78, Vijay Nagar - 452010" },
+        { name: "Apna Sweets - New Palasia", lat: 22.72767, lng: 75.88520, category: "restaurant", icon: "🍽️", address: "New Palasia, Indore - 452001" },
+        { name: "Apna Sweets - Old Palasia", lat: 22.72594, lng: 75.89216, category: "restaurant", icon: "🍽️", address: "Navneet Tower, Old Palasia, Indore - 452001" },
+        { name: "Shree Nakoda Bhojnalaya", lat: 22.71646, lng: 75.84891, category: "restaurant", icon: "🍽️", address: "Opposite Kaanch Mandir, Itwaria Bazaar, Indore - 452002" },
+        { name: "Rajhans Dal Bafle", lat: 22.71836, lng: 75.85149, category: "restaurant", icon: "🍽️", address: "Bada Sarafa, Sarafa Bazar, Indore - 452002" },
+        { name: "Prithvilok Bhojanalay", lat: 22.71880, lng: 75.84985, category: "restaurant", icon: "🍽️", address: "Sitlamata Bazar Main Rd, Cloth Market, Indore - 452002" },
+
+        // ========== NEW HOSPITALS ==========
+        { name: "Kokilaben Dhirubhai Ambani Hospital", lat: 22.75227, lng: 75.92561, category: "hospital", icon: "🏥", address: "BCM Estate, Tulsi Nagar, Nipania, Indore - 452010" },
+        { name: "Medanta Super Specialty Hospital", lat: 22.74910, lng: 75.89584, category: "hospital", icon: "🏥", address: "Rasoma Square, Vijaynagar, AB Road, Indore - 452010" },
+        { name: "Apollo Hospitals", lat: 22.75769, lng: 75.88506, category: "hospital", icon: "🏥", address: "Sector-D, Vijay Nagar, Scheme No 74C, Indore - 452010" },
+        { name: "Choithram Hospital", lat: 22.68776, lng: 75.85425, category: "hospital", icon: "🏥", address: "Manik Bagh Rd, Choithram Mandi, Indore - 452014" },
+        { name: "Vishesh Jupiter Hospital", lat: 22.68401, lng: 75.88170, category: "hospital", icon: "🏥", address: "Near Teen Imli Chauraha, Sector 1, Radha Swami Nagar, Indore - 452001" },
+        { name: "MY Hospital", lat: 22.71371, lng: 75.88033, category: "hospital", icon: "🏥", address: "AB Rd, CRP Line, Indore - 452001" },
+        { name: "Aurobindo Hospital", lat: 22.79809, lng: 75.84539, category: "hospital", icon: "🏥", address: "Indore Ujjain, State Highway, Indore- 453555" },
+        { name: "Gokuldas Hospital", lat: 22.71673, lng: 75.87605, category: "hospital", icon: "🏥", address: "Jagannath Verma Marg, Indore - 452001" },
+
+        // ========== NEW EDUCATIONAL INSTITUTIONS ==========
+        { name: "IIM Indore", lat: 22.6260, lng: 75.7927, category: "education", icon: "🎓", address: "Rau - Pithampur Rd, Indore - 453556" },
+        { name: "Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV)", lat: 22.8248, lng: 75.8495, category: "education", icon: "🎓", address: "Indore - Ujjain Rd, Gram Baroli, Indore - 453111" },
+        { name: "Shri Vaishnav Institute of Management (SVIM)", lat: 22.7016, lng: 75.8323, category: "education", icon: "🎓", address: "Gumasta Nagar, Scheme 71, Indore - 452009" },
+        { name: "IPS Academy", lat: 22.6576, lng: 75.8250, category: "education", icon: "🎓", address: "AB Rd, Rajendra Nagar, Bijalpur, Indore - 452012" },
+        { name: "SGSITS", lat: 22.7254, lng: 75.8713, category: "education", icon: "🎓", address: "23, Sir M. Visvesvaraya Marg, Indore - 452003" },
+        { name: "Medi-Caps University", lat: 22.6211, lng: 75.8036, category: "education", icon: "🎓", address: "A.B. Road, Pigdamber, Rau, Indore - 453331" },
+        { name: "Prestige University", lat: 22.8423, lng: 75.8525, category: "education", icon: "🎓", address: "Survey No. 203, Ringnodiya, Ujjain-Indore Road, Indore - 453551" },
+        { name: "Prestige Institute of Engineering Management & Research", lat: 22.7609, lng: 75.8855, category: "education", icon: "🎓", address: "Sector-D, Vijay Nagar, Scheme No 74C, Indore - 452010" },
+        { name: "Government Holkar Science College", lat: 22.7206, lng: 75.8604, category: "education", icon: "🎓", address: "A.B. Road, near Bhawarkua Square, Indore - 452001" },
+        { name: "Christian Eminent College", lat: 22.76594, lng: 75.91535, category: "education", icon: "🎓", address: "F-7, Ravi Shankar Shukla Nagar, HIG Main Road, Indore - 452011" },
+        { name: "Acropolis Institute (AITR/AIPER/AIMSR)", lat: 22.819186, lng: 75.942596, category: "education", icon: "🎓", address: "Bypass Road, Mangliya Square, Indore - 453771" },
+
+        // ========== SHOPPING MALLS & MARKETS ==========
+        { name: "Phoenix Citadel Mall", lat: 22.7464, lng: 75.9357, category: "shopping", icon: "🛍️", address: "MR 10 Rd, Junction, Indore - 452016" },
+        { name: "Treasure Island Mall", lat: 22.7216, lng: 75.8785, category: "shopping", icon: "🛍️", address: "11, MG Rd, South Tukoganj, Indore - 452001" },
+        { name: "Malhar Mega Mall", lat: 22.744783, lng: 75.894289, category: "shopping", icon: "🛍️", address: "299A PO, Scheme No.54, Vijay Nagar, Indore - 452010" },
+        { name: "C21 Mall", lat: 22.744358, lng: 75.894055, category: "shopping", icon: "🛍️", address: "263, AB Road, Indore - 452010" },
+        { name: "Orbit Mall", lat: 22.7310, lng: 75.8840, category: "shopping", icon: "🛍️", address: "AB Road, Scheme No. 54, PU-4, Vijay Nagar, Indore - 452010" },
+        { name: "Zodiac Mall", lat: 22.703706, lng: 75.917798, category: "shopping", icon: "🛍️", address: "In front of Agarwal Public School, Sampat Farms, Scheme No 140, Indore - 452016" },
+        { name: "Kothari Market", lat: 22.720109, lng: 75.862140, category: "shopping", icon: "🛍️", address: "Mahatma Gandhi Road, near Siyagung, Jail Road, Indore - 452007" },
+        { name: "Novelty Market", lat: 22.720765, lng: 75.861680, category: "shopping", icon: "🛍️", address: "Jail Road, Indore - 452007" },
+        { name: "Shoppers Stop - Indore", lat: 22.737945, lng: 75.891056, category: "shopping", icon: "🛍️", address: "Opposite Press Complex, Choti Khajrani, Indore - 452011" },
+        { name: "City Centre Mall", lat: 22.721325, lng: 75.874335, category: "shopping", icon: "🛍️", address: "MG Road, Sanghi Colony, South Tukoganj, Indore - 452003" },
+        { name: "Nexus Indore Central Mall", lat: 22.7183, lng: 75.8712, category: "shopping", icon: "🛍️", address: "Regal Circle, RNT Marg, Indore - 452001" },
+
+        // ========== NEW HOTELS & ACCOMMODATION ==========
+        { name: "Sheraton Grand Palace", lat: 22.77409, lng: 75.93820, category: "hotel", icon: "🏨", address: "Bypass Road, Omaxe City 1, Mayakhedi, Indore - 452016" },
+        { name: "The Park Indore", lat: 22.74557, lng: 75.93126, category: "hotel", icon: "🏨", address: "MR 10 Rd, Scheme 134, Nipania, Indore - 452016" },
+        { name: "Sayaji Hotel", lat: 22.75144, lng: 75.88952, category: "hotel", icon: "🏨", address: "Maguda Nagar, Vijay Nagar, Scheme No 54, Indore - 452010" },
+        { name: "Radisson Blu Hotel", lat: 22.75034, lng: 75.90274, category: "hotel", icon: "🏨", address: "Ring Rd, Scheme 94 Sector CA, Indore - 452010" },
+        { name: "Indore Marriott Hotel", lat: 22.75292, lng: 75.88369, category: "hotel", icon: "🏨", address: "Scheme No 54, Meghdoot Garden, Vijay Nagar, Indore - 452010" },
+        { name: "Essentia Luxury Hotel", lat: 22.71034, lng: 75.90390, category: "hotel", icon: "🏨", address: "Near World Cup Square, Pipliyahana, Indore - 452018" },
+        { name: "Hotel Shreemaya Residency", lat: 22.73999, lng: 75.89248, category: "hotel", icon: "🏨", address: "AB Rd, near Press Complex, Indore - 452011" },
+        { name: "Hotel Crown Palace", lat: 22.71974, lng: 75.88365, category: "hotel", icon: "🏨", address: "Plot No. 2A, Kanchan Bagh, Indore - 452001" },
+        { name: "Chokhi Dhani Aangan", lat: 22.59040, lng: 75.90007, category: "hotel", icon: "🏨", address: "Fata Khandwa Road, Datoda, Indore - 452020" },
+        { name: "Nakhrali Dhani", lat: 22.63756, lng: 75.79943, category: "hotel", icon: "🏨", address: "Rau Road, Nakhrali Dhani Bypass, Opp. Railway Crossing, Indore - 453331" },
+        { name: "Hotel Amar Vilas", lat: 22.74203, lng: 75.89313, category: "hotel", icon: "🏨", address: "AB Rd, Sector B, Chandra Nagar, Indore - 452011" },
+        { name: "Indore Crescent Resort", lat: 22.64802, lng: 75.96228, category: "hotel", icon: "🏨", address: "Jamniya Khurd Road, Kampel, Indore - 452016" },
+        { name: "WOW Crest", lat: 22.74908, lng: 75.89373, category: "hotel", icon: "🏨", address: "AB Rd, Scheme No. 54 PU - 3 Commercial, Indore - 452011" },
+
+        // ========== NEW PARKS & LAKES ==========
+        { name: "Yashwant Sagar", lat: 22.82562, lng: 75.69397, category: "tourist", icon: "🌳", address: "Khajuriya - 453115" },
+
+        // ========== NEW SMART CITY INFRASTRUCTURE ==========
+        { name: "Smart City Office", lat: 22.72384, lng: 75.87039, category: "smartcity", icon: "🏢", address: "Saste Nagar, Nehru Park 2, Shivaji Nagar, Indore - 452003" },
+        { name: "Indore Smart Seed Incubation Centre", lat: 22.71463, lng: 75.88451, category: "smartcity", icon: "🚀", address: "AICTSL Campus, Chartered Bus Stand Nr Geeta Bhawan Square, Indore - 452001" },
+        { name: "Atal Indore City Transport Limited (AICTSL)", lat: 22.71838, lng: 75.88452, category: "transit", icon: "🏢", address: "Opp MGM Medical College, Manorama Ganj, Indore - 452001" },
+
+    ];
+
+    function initMap() {
+        const center = { lat: 22.7196, lng: 75.8577 };
+        map = new google.maps.Map(document.getElementById('indoreMap'), {
+            center: center,
+            zoom: 12,
+            mapTypeId: 'roadmap'  // // Change this to 'roadmap', 'satellite', 'hybrid', or 'terrain'
+            // Note: Custom styles are removed because they don't work with satellite imagery
+        });
+        
+        // Initialize traffic layer (still works on satellite)
+        trafficLayer = new google.maps.TrafficLayer();
+        trafficLayer.setMap(map);
+        
+        directionsService = new google.maps.DirectionsService();
+        directionsRenderer = new google.maps.DirectionsRenderer({ map: map });
+        
+        addMarkers('all');
+        setupFilters();
+        renderPlacesList('all');
+        fetchWeather(); fetchAQI();
+        
+        // ========== BUTTON HANDLERS WITH TOGGLE FUNCTIONALITY ==========
+        
+        // My Location Button
+        document.getElementById('locateMeBtn').onclick = () => {
+            const btn = document.getElementById('locateMeBtn');
+            
+            // Scroll to map on mobile
+            scrollToMap();
+            
+            if (activeButton === btn) {
+                resetToDefaultMap();
+                btn.classList.remove('active');
+                activeButton = null;
+                return;
+            }
+            
+            resetToDefaultMap();
+            btn.classList.add('active');
+            activeButton = btn;
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(p => {
+                    map.setCenter({ lat: p.coords.latitude, lng: p.coords.longitude });
+                    map.setZoom(15);
+                    new google.maps.Marker({ position: { lat: p.coords.latitude, lng: p.coords.longitude }, map: map, title: 'You are here', icon: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png' });
+                }, () => showError('Geolocation failed.'));
+            } else showError('Not supported.');
+        };
+        
+        // Nearby Search Button WITH POPUP
+        document.getElementById('nearbySearchBtn').onclick = () => {
+            const btn = document.getElementById('nearbySearchBtn');
+            
+            // Scroll to map on mobile
+            scrollToMap();
+            
+            if (activeButton === btn) {
+                resetToDefaultMap();
+                btn.classList.remove('active');
+                activeButton = null;
+                return;
+            }
+            
+            // Show the modal instead of directly searching
+            showLocationModal();
+        };
+        
+        // Function to show location choice modal
+        function showLocationModal() {
+            const modal = document.getElementById('locationModal');
+            const preferredField = document.getElementById('preferredLocationField');
+            const preferredRadio = document.getElementById('preferredLocationRadio');
+            const currentRadio = document.getElementById('currentLocationRadio');
+            
+            // Reset to default (current location selected)
+            currentRadio.checked = true;
+            preferredField.style.display = 'none';
+            document.getElementById('preferredLocationInput').value = '';
+            
+            modal.style.display = 'flex';
+            
+            // Show/hide preferred location field based on radio selection
+            currentRadio.onchange = () => {
+                preferredField.style.display = 'none';
+            };
+            preferredRadio.onchange = () => {
+                preferredField.style.display = 'block';
+                document.getElementById('preferredLocationInput').focus();
+            };
+            
+            // Confirm button
+            document.getElementById('confirmLocationBtn').onclick = () => {
+                const choice = document.querySelector('input[name="locationChoice"]:checked').value;
+                modal.style.display = 'none';
+                
+                if (choice === 'current') {
+                    searchWithCurrentLocation();
+                } else {
+                    const preferredLocation = document.getElementById('preferredLocationInput').value.trim();
+                    if (!preferredLocation) {
+                        showError('⚠️ Please enter a preferred location name.');
+                        modal.style.display = 'flex';
+                        return;
+                    }
+                    searchWithPreferredLocation(preferredLocation);
+                }
+            };
+            
+            // Cancel button
+            document.getElementById('cancelLocationBtn').onclick = () => {
+                modal.style.display = 'none';
+            };
+            
+            // Close modal when clicking outside
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+        
+        // Function to search with current location
+        // Function to search with current location - FIXED
+        function searchWithCurrentLocation() {
+            const btn = document.getElementById('nearbySearchBtn');
+            
+            if (navigator.geolocation) {
+                showError("📍 Getting your location... Please allow when prompted.");
+                
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        const userLocation = new google.maps.LatLng(userLat, userLng);
+                        
+                        map.setCenter(userLocation);
+                        map.setZoom(16);
+                        
+                        const youAreHereMarker = new google.maps.Marker({
+                            position: userLocation,
+                            map: map,
+                            title: "You are here",
+                            icon: {
+                                url: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+                                scaledSize: new google.maps.Size(40, 40)
+                            }
+                        });
+                        nearbyMarkers.push(youAreHereMarker);
+                        
+                        performNearbySearch(userLocation);
+                        
+                        // REMOVED resetToDefaultMap() from here - it was clearing markers!
+                        btn.classList.add('active');
+                        activeButton = btn;
+                    },
+                    (error) => {
+                        let errorMsg = "";
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMsg = "❌ Location access denied. Please allow location or use 'Search in preferred location' option.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMsg = "❌ Location unavailable. Please use 'Search in preferred location' option.";
+                                break;
+                            case error.TIMEOUT:
+                                errorMsg = "❌ Location request timed out. Please try again or use preferred location.";
+                                break;
+                            default:
+                                errorMsg = "❌ Could not get your location. Please use preferred location option.";
+                        }
+                        showError(errorMsg);
+                        resetToDefaultMap();
+                        btn.classList.remove('active');
+                        activeButton = null;
+                    }
+                );
+            } else {
+                showError("⚠️ Your browser doesn't support location. Please use 'Search in preferred location' option.");
+            }
+        }
+        
+        // Function to search with preferred location - FIXED
+        // Function to search with preferred location - FIXED
+        function searchWithPreferredLocation(locationName) {
+            const btn = document.getElementById('nearbySearchBtn');
+            
+            showError(`🔍 Searching for "${locationName}"...`);
+            
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ address: locationName + ", India" }, (results, status) => {
+                if (status === 'OK' && results && results.length > 0) {
+                    const location = results[0].geometry.location;
+                    
+                    map.setCenter(location);
+                    map.setZoom(16);
+                    
+                    // Add marker for searched location
+                    const locationMarker = new google.maps.Marker({
+                        position: location,
+                        map: map,
+                        title: locationName,
+                        icon: {
+                            url: "https://maps.google.com/mapfiles/ms/icons/yellow-dot.png",
+                            scaledSize: new google.maps.Size(40, 40)
+                        }
+                    });
+                    nearbyMarkers.push(locationMarker);
+                    
+                    // Perform nearby search at that location
+                    performNearbySearch(location);
+                    
+                    btn.classList.add('active');
+                    activeButton = btn;
+                } else {
+                    showError(`❌ Could not find "${locationName}". Please try a different location name.`);
+                }
+            });
+        }
+        
+        // Directions Button
+        document.getElementById('directionsPanelBtn').onclick = () => {
+            const btn = document.getElementById('directionsPanelBtn');
+            
+            // Scroll to map on mobile
+            scrollToMap();
+            
+            if (activeButton === btn) {
+                resetToDefaultMap();
+                btn.classList.remove('active');
+                activeButton = null;
+                return;
+            }
+            
+            resetToDefaultMap();
+            btn.classList.add('active');
+            activeButton = btn;
+            
+            const origin = prompt('Starting point (e.g., Rajwada Palace):', 'Rajwada Palace');
+            if (!origin) {
+                resetToDefaultMap();
+                btn.classList.remove('active');
+                activeButton = null;
+                return;
+            }
+            const dest = prompt('Destination (e.g., Indore Airport):', 'Indore Airport');
+            if (!dest) {
+                resetToDefaultMap();
+                btn.classList.remove('active');
+                activeButton = null;
+                return;
+            }
+            
+            showError(`🔍 Finding directions from "${origin}" to "${dest}"...`);
+            
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ address: origin }, (originRes, originStatus) => {
+                if (originStatus !== 'OK') {
+                    showError('❌ Starting point not found.');
+                    resetToDefaultMap();
+                    btn.classList.remove('active');
+                    activeButton = null;
+                    return;
+                }
+                geocoder.geocode({ address: dest }, (destRes, destStatus) => {
+                    if (destStatus !== 'OK') {
+                        showError('❌ Destination not found.');
+                        resetToDefaultMap();
+                        btn.classList.remove('active');
+                        activeButton = null;
+                        return;
+                    }
+                    const request = {
+                        origin: originRes[0].geometry.location,
+                        destination: destRes[0].geometry.location,
+                        travelMode: google.maps.TravelMode.DRIVING,
+                        unitSystem: google.maps.UnitSystem.METRIC
+                    };
+                    directionsService.route(request, (result, status) => {
+                        if (status === 'OK') {
+                            directionsRenderer.setDirections(result);
+                            const route = result.routes[0].legs[0];
+                            showError(`✅ Route found! Distance: ${route.distance.text}, Duration: ${route.duration.text}`);
+                            const bounds = new google.maps.LatLngBounds();
+                            bounds.extend(originRes[0].geometry.location);
+                            bounds.extend(destRes[0].geometry.location);
+                            map.fitBounds(bounds);
+                        } else {
+                            showError(`❌ Could not find a route. Status: ${status}`);
+                            resetToDefaultMap();
+                            btn.classList.remove('active');
+                            activeButton = null;
+                        }
+                    });
+                });
+            });
+        };
+        
+        // Street View Button WITH LOCATION CHOICE
+        document.getElementById('streetViewBtn').onclick = () => {
+            const btn = document.getElementById('streetViewBtn');
+            
+            // Scroll to map on mobile
+            scrollToMap();
+            
+            if (activeButton === btn) {
+                resetToDefaultMap();
+                btn.classList.remove('active');
+                activeButton = null;
+                return;
+            }
+            
+            // Show location modal for Street View
+            showStreetViewModal();
+        };
+        
+        // Function to show Street View location modal
+        function showStreetViewModal() {
+            const modal = document.getElementById('streetViewModel');
+            const preferredField = document.getElementById('streetViewPreferredField');
+            const preferredRadio = document.getElementById('streetViewPreferredRadio');
+            const currentRadio = document.getElementById('streetViewCurrentRadio');
+            
+            // Reset to default (current location selected)
+            if (currentRadio) currentRadio.checked = true;
+            if (preferredField) preferredField.style.display = 'none';
+            if (document.getElementById('streetViewPreferredInput')) {
+                document.getElementById('streetViewPreferredInput').value = '';
+            }
+            
+            modal.style.display = 'flex';
+            
+            // Show/hide preferred location field based on radio selection
+            if (currentRadio) {
+                currentRadio.onchange = () => {
+                    if (preferredField) preferredField.style.display = 'none';
+                };
+            }
+            if (preferredRadio) {
+                preferredRadio.onchange = () => {
+                    if (preferredField) preferredField.style.display = 'block';
+                    if (document.getElementById('streetViewPreferredInput')) {
+                        document.getElementById('streetViewPreferredInput').focus();
+                    }
+                };
+            }
+            
+            // Confirm button
+            document.getElementById('confirmStreetViewBtn').onclick = () => {
+                const choice = document.querySelector('input[name="streetViewChoice"]:checked').value;
+                modal.style.display = 'none';
+                
+                if (choice === 'current') {
+                    streetViewWithCurrentLocation();
+                } else {
+                    const preferredLocation = document.getElementById('streetViewPreferredInput').value.trim();
+                    if (!preferredLocation) {
+                        showError('⚠️ Please enter a preferred location name.');
+                        modal.style.display = 'flex';
+                        return;
+                    }
+                    streetViewWithPreferredLocation(preferredLocation);
+                }
+            };
+            
+            // Cancel button
+            document.getElementById('cancelStreetViewBtn').onclick = () => {
+                modal.style.display = 'none';
+            };
+            
+            // Close modal when clicking outside
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+        
+        // Street View with current location - FIXED
+        function streetViewWithCurrentLocation() {
+            const btn = document.getElementById('streetViewBtn');
+            
+            if (navigator.geolocation) {
+                showError("📍 Getting your location for Street View...");
+                
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        const userLocation = { lat: userLat, lng: userLng };
+                        
+                        // Center map at user's location first
+                        map.setCenter(userLocation);
+                        map.setZoom(16);
+                        
+                        // Activate Street View at user's location
+                        currentStreetView = new google.maps.StreetViewPanorama(
+                            document.getElementById('indoreMap'), 
+                            { 
+                                position: userLocation, 
+                                pov: { heading: 34, pitch: 10 } 
+                            }
+                        );
+                        map.setStreetView(currentStreetView);
+                        
+                        // Update UI - DO NOT call resetToDefaultMap here!
+                        btn.classList.add('active');
+                        activeButton = btn;
+                        
+                        showError("📍 Street View activated at your location! Drag to look around.");
+                    },
+                    (error) => {
+                        let errorMsg = "";
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMsg = "❌ Location access denied. Please use 'Search in preferred location' option.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMsg = "❌ Location unavailable. Please use 'Search in preferred location' option.";
+                                break;
+                            default:
+                                errorMsg = "❌ Could not get your location. Please use preferred location option.";
+                        }
+                        showError(errorMsg);
+                        resetToDefaultMap();
+                        btn.classList.remove('active');
+                        activeButton = null;
+                    }
+                );
+            } else {
+                showError("⚠️ Your browser doesn't support location. Please use 'Search in preferred location' option.");
+            }
+        }
+        
+        // Street View with preferred location - FIXED
+        function streetViewWithPreferredLocation(locationName) {
+            const btn = document.getElementById('streetViewBtn');
+            
+            showError(`🔍 Finding Street View for "${locationName}"...`);
+            
+            const geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ address: locationName + ", India" }, (results, status) => {
+                if (status === 'OK' && results && results.length > 0) {
+                    const location = results[0].geometry.location;
+                    
+                    // Center map at the location
+                    map.setCenter(location);
+                    map.setZoom(16);
+                    
+                    // Activate Street View at the searched location
+                    currentStreetView = new google.maps.StreetViewPanorama(
+                        document.getElementById('indoreMap'), 
+                        { 
+                            position: location, 
+                            pov: { heading: 34, pitch: 10 } 
+                        }
+                    );
+                    map.setStreetView(currentStreetView);
+                    
+                    // Update UI - DO NOT call resetToDefaultMap here!
+                    btn.classList.add('active');
+                    activeButton = btn;
+                    
+                    showError(`📍 Street View activated at "${locationName}"! Drag to look around.`);
+                } else {
+                    showError(`❌ Could not find "${locationName}". Please try a different location name.`);
+                    resetToDefaultMap();
+                    btn.classList.remove('active');
+                    activeButton = null;
+                }
+            });
+        }
+    }
+    function blinkListItem(name) {
+        document.querySelectorAll('#placesList li').forEach(item => {
+            if (item.querySelector('.place-name')?.textContent === name) {
+                item.classList.remove('blink-effect'); void item.offsetWidth; item.classList.add('blink-effect');
+                item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    }
+
+    function addMarkers(category) {
+        placeMarkers.forEach(m => m.setMap(null));
+        placeMarkers = [];
+        const filtered = category === 'all' ? places : places.filter(p => p.category === category);
+        filtered.forEach(place => {
+            let color = '#FFD966';
+            if (place.category === 'restaurant') color = '#f59e0b';
+            else if (place.category === 'tourist') color = '#ef4444';
+            else if (place.category === 'hospital') color = '#ec489a';
+            else if (place.category === 'education') color = '#8b5cf6';
+            else if (place.category === 'shopping') color = '#06b6d4';
+            else if (place.category === 'transit') color = '#3b82f6';
+            else if (place.category === 'smartcity') color = '#10b981';
+            else if (place.category === 'IT') color = '#a855f7';  // Purple for IT parks
+            else if (place.category === 'hotel') color = '#14b8a6';  // Teal for hotels
+            const marker = new google.maps.Marker({
+                position: { lat: place.lat, lng: place.lng }, map: map, title: place.name,
+                icon: { path: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z', fillColor: color, fillOpacity: 0.9, strokeColor: 'white', strokeWeight: 2, scale: 1.5, anchor: new google.maps.Point(12, 24), labelOrigin: new google.maps.Point(12, 11) },
+                label: { text: place.icon, color: 'white', fontSize: '12px' }
+            });
+            const info = new google.maps.InfoWindow({ content: `<div style="padding:8px;color:#1a1a2e;background:white;border-radius:8px;"><strong>${place.icon} ${place.name}</strong><br>📍 ${place.address}<br>🏷️ ${place.category}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}" target="_blank" style="color:#f5b042;">🧭 Directions</a></div>` });
+            marker.addListener('click', () => { info.open(map, marker); blinkListItem(place.name); });
+            placeMarkers.push(marker);
+        });
+    }
+
+    function renderPlacesList(category) {
+        const container = document.getElementById('placesList');
+        const filtered = category === 'all' ? places : places.filter(p => p.category === category);
+        container.innerHTML = '';
+        filtered.forEach(place => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span class="place-icon">${place.icon}</span><span class="place-name">${place.name}</span><span class="place-category">${place.category}</span>`;
+            li.onclick = () => {
+                // First update the map
+                map.setCenter({ lat: place.lat, lng: place.lng });
+                map.setZoom(16);
+                blinkListItem(place.name);
+                const m = placeMarkers.find(m => m.getTitle() === place.name);
+                if (m) google.maps.event.trigger(m, 'click');
+                // Then scroll to map after a short delay
+                setTimeout(() => {
+                    const mapSide = document.querySelector('.map-side');
+                    if (mapSide) {
+                        mapSide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 300);
+            };
+            container.appendChild(li);
+        });
+    }
+
+    function setupFilters() {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                addMarkers(btn.dataset.category);
+                renderPlacesList(btn.dataset.category);
+            });
+        });
+    }
+
+    fetchApiKeys();
+</script>
+    <!-- Location Choice Modal -->
+    <div id="locationModal" class="location-modal">
+        <div class="location-modal-content">
+            <h3>📍 Find Nearby ATMs</h3>
+            <div id="locationOptions">
+                <div class="location-option" onclick="document.getElementById('currentLocationRadio').click()">
+                    <input type="radio" name="locationChoice" id="currentLocationRadio" value="current" checked>
+                    <label for="currentLocationRadio">📍 Use my current location</label>
+                    <small>Find ATMs near you right now</small>
+                </div>
+                <div class="location-option" onclick="document.getElementById('preferredLocationRadio').click()">
+                    <input type="radio" name="locationChoice" id="preferredLocationRadio" value="preferred">
+                    <label for="preferredLocationRadio">🏙️ Search in a preferred location</label>
+                    <small>Find ATMs in Indore or any city across India</small>
+                </div>
+            </div>
+            <div id="preferredLocationField" style="display: none;">
+                <input type="text" id="preferredLocationInput" placeholder="e.g., Vijay Nagar, Indore or Marine Drive, Mumbai" autocomplete="off">
+                <div class="location-suggestions">💡 Examples: Rajwada Indore, FC Road Pune, Connaught Place Delhi</div>
+            </div>
+            <div class="modal-buttons">
+                <button id="confirmLocationBtn">✅ Confirm & Search</button>
+                <button id="cancelLocationBtn">❌ Cancel</button>
+            </div>
+        </div>
+    </div>
+    <!-- Street View Location Modal -->
+    <div id="streetViewModel" class="location-modal">
+        <div class="location-modal-content">
+            <h3>🚶 Street View</h3>
+            <div id="streetViewOptions">
+                <div class="location-option" onclick="document.getElementById('streetViewCurrentRadio').click()">
+                    <input type="radio" name="streetViewChoice" id="streetViewCurrentRadio" value="current" checked>
+                    <label for="streetViewCurrentRadio">📍 Use my current location</label>
+                    <small>See Street View where you are right now</small>
+                </div>
+                <div class="location-option" onclick="document.getElementById('streetViewPreferredRadio').click()">
+                    <input type="radio" name="streetViewChoice" id="streetViewPreferredRadio" value="preferred">
+                    <label for="streetViewPreferredRadio">🏙️ See Street View at a preferred location</label>
+                    <small>Explore Street View in Indore or any city across India</small>
+                </div>
+            </div>
+            <div id="streetViewPreferredField" style="display: none;">
+                <input type="text" id="streetViewPreferredInput" placeholder="e.g., Rajwada Palace, Indore or Marine Drive, Mumbai" autocomplete="off">
+                <div class="location-suggestions">💡 Examples: MG Road Indore, Gateway of India Mumbai</div>
+            </div>
+            <div class="modal-buttons">
+                <button id="confirmStreetViewBtn">✅ Go to Street View</button>
+                <button id="cancelStreetViewBtn">❌ Cancel</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

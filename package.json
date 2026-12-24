@@ -1,0 +1,16 @@
+{
+  "name": "indore-neural-dashboard",
+  "version": "1.0.0",
+  "description": "Indore Smart City Dashboard with Protected APIs",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18.x"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  }
+}
