@@ -1,7 +1,12 @@
 // /api/weather.js
 export default async function handler(req, res) {
     // Set CORS and cache headers
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    const site = req.headers?.['sec-fetch-site'];
+    if (site && site !== 'same-origin' && site !== 'none') {
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(403).json({fallback:true});
+    }
     // Cache for 10 minutes (600 seconds) - weather doesn't change minute-to-minute
     res.setHeader('Cache-Control', 's-maxage=600');
 
@@ -40,14 +45,14 @@ export default async function handler(req, res) {
             });
         } else {
             // If the API returns an error (e.g., invalid key, city not found)
-            console.error('WeatherAPI Error:', data.error);
+            console.error('WeatherAPI Error:');
             res.status(503).json({ fallback: true,
                 message: 'Could not fetch live weather data.'
             });
         }
     } catch (error) {
         // Catch any network or other errors
-        console.error('Failed to fetch weather:', error);
+        console.error('Failed to fetch weather:');
         res.status(503).json({
             fallback: true,
             message: 'Network error fetching weather data.'

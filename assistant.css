@@ -1,0 +1,85 @@
+.assistant {
+  margin:1rem 0; padding:clamp(12px,2vw,22px); border-radius:18px;
+  background:linear-gradient(140deg,#182d43,#101924 70%);
+  border:1px solid #425160; color:#f2f6fa; font:14px/1.5 system-ui,sans-serif;
+  container-type:inline-size; overflow-wrap:anywhere;
+}
+.assistant h2 {color:#ffcf72;font-size:1.3rem;margin-bottom:4px}
+.assistant > p {margin:6px 0;color:#d1dce8}
+.assistant > p a {color:#ffcf72}
+.assistant .disclosure,#assistant-status {font-size:12px}
+.starters {display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.starters button,.map-review button {cursor:pointer;border-radius:18px;padding:8px 13px;
+  border:1px solid #748aa0;background:#1e344d;color:#fff;font:inherit}
+.starters button:hover,.map-review button:last-child {background:#ffd481;color:#181d26}
+.starters button:disabled {opacity:.65;cursor:default}
+#agent-app {
+  --ns-primary:#865516; --ns-accent:#f5b042; --ns-bg:#101923; --ns-fg:#f1f5fa;
+  --ns-border:#45556a; --ns-panelbg:#182536; --ns-msgbg:#23354b; --ns-muted:#bfccdb;
+  --ns-user-bg:#704617; --ns-user-fg:#fff6dc; --ns-header-fg:#ffda88;
+  --ns-font:system-ui,sans-serif;
+  color:var(--ns-fg);background:var(--ns-bg);border-radius:14px;min-width:0;
+  font:15px/1.55 var(--ns-font);padding:10px;
+}
+.assistant-panels {display:grid;grid-template-columns:minmax(0,1fr) 222px;gap:12px;margin-block:12px}
+#agent-app.ns-composed-app [data-ns-slot="chat"] {height:clamp(360px,55vh,620px);background:var(--ns-bg)}
+#agent-app [data-ns-slot] {min-width:0;max-width:100%;overflow:auto}
+#agent-app .ns-msgs {gap:14px;padding:14px}
+#agent-app .ns-msg {font-size:15px;line-height:1.6;padding:11px 14px;max-width:94%;overflow-wrap:anywhere}
+#agent-app .ns-msg.bot {color:#f5f8ff;background:#23354b}
+#agent-app .ns-msg :is(p,li,strong,em,span,h1,h2,h3,td,th) {color:inherit;font-size:inherit;line-height:inherit}
+#agent-app .ns-msg :is(ul,ol) {padding-inline-start:1.25rem}
+#agent-app .ns-msg p {margin:0 0 .55em}
+#agent-app .ns-msg p:last-child {margin-bottom:0}
+#agent-app .ns-msg :is(pre,code) {color:#fff1c9;background:#101923;white-space:pre-wrap}
+#agent-app a {color:#ffda88;text-decoration:underline}
+#agent-app .ns-msg :is(.ns-widget,.ns-w-choice,.ns-consent),#agent-app .ns-node.origin {color:#182536}
+#agent-app .ns-anode,#agent-app .ns-tbox {color:#fff0ce;background:#23354b;max-width:100%}
+#agent-app .ns-aname,#agent-app .ns-tbox {font:600 14px/1.45 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere}
+#agent-app .ns-anode.active,#agent-app .ns-tbox.active {border-color:#ffcf72;background:#483619}
+#agent-app .ns-agents h3,#agent-app .ns-title {color:#ffda88;letter-spacing:.02em}
+#agent-app .ns-agents {gap:9px;padding:10px}
+#agent-app .ns-settings summary {font-size:14px;padding:12px;color:#ffda88}
+#agent-app :is(input,select,textarea) {background:#0c1520;color:#f5f8ff;max-width:100%;min-width:0}
+#agent-app #ns-input {font-size:16px;min-height:44px;flex:1 1 100px;padding:10px 12px}
+#agent-app input::placeholder {color:#aebed0;opacity:1}
+#agent-app #ns-send {min-height:44px;padding:10px 16px;background:#ffca68;color:#172030;font-size:15px}
+.assistant :focus-visible {outline:2px solid #ffcf72;outline-offset:2px}
+.observation-notes {font:13px/1.6 system-ui,sans-serif;color:#d0deed;margin:10px 0 16px}
+.observation-notes p {margin:4px 0}
+.observation-notes strong {color:#ffd481}
+@container (max-width:690px) {
+ .assistant-panels {grid-template-columns:minmax(0,1fr)}
+ #agent-app .ns-agents {max-height:205px}
+ #agent-app .ns-msgs {padding:8px}
+ #agent-app .ns-inputbar {padding:8px;gap:6px}
+ #agent-app {padding:6px}
+}
+.map-review {margin:auto;max-width:min(90vw,420px);border:0;border-radius:16px;padding:22px;color:#192e42;background:white}
+.map-review p {margin:16px 0;overflow-wrap:anywhere}
+.map-review button {margin:5px}
+.map-review::backdrop {background:#071627ae}
+
+#agent-app [data-ns-slot="chat"]>.ns-chat {min-height:0}
+#agent-app .ns-modal-card,#agent-app .ns-modal-card pre,#agent-app .ns-mact {background:#192738;color:#f1f5fa}
+#agent-app .ns-modal-close {color:#ffda88}
+#agent-app .ns-w-choice {color:#192738;background:#fff}
+#agent-app .ns-inputbar button:focus-visible {outline-offset:-3px;outline-color:#192738}
+#agent-app .ns-agents .ns-aname {overflow:visible;text-overflow:clip}
+
+/* The SDK splits loose Markdown lists at blank lines. Continue adjacent runs only. */
+#agent-app .ns-msg.bot.ns-rich {counter-reset:indore-item}
+#agent-app .ns-msg.bot.ns-rich > ol:not(ol + ol) {counter-set:indore-item 0}
+#agent-app .ns-msg.bot.ns-rich > ol > li {counter-increment:indore-item}
+#agent-app .ns-msg.bot.ns-rich > ol > li::marker {content:counter(indore-item) ". "}
+
+/* Keep event accents, expansion and scrolling provided by the SDK. */
+#agent-app .ns-log,#agent-app #ns-rows {background:#101923;color:#f5f8ff}
+#agent-app .ns-row {background:#23354b;color:#f5f8ff;line-height:1.55}
+#agent-app .ns-row .ns-tag {color:#ffda88}
+#agent-app .ns-row .ns-meta {color:#d0deed}
+#agent-app .ns-row pre {background:#101923;color:#f5f8ff;border-color:#45556a}
+#agent-app .ns-row:is(.status-ok,.status-success) .ns-tag {color:#95edbd}
+#agent-app .ns-row:is(.status-warning,.k-warning) {background:#493612;color:#ffedbf}
+#agent-app .ns-row:is(.status-error,.k-error) {background:#481f2b;color:#ffe2e4}
+#agent-app .ns-row .ns-meta[style*="color"] {color:#ffb9be!important}

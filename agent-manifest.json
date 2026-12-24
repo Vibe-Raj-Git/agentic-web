@@ -1,0 +1,81 @@
+{
+  "brand": "IndoreCity AI Concierge",
+  "networks": [
+    {
+      "name": "indore_concierge",
+      "front_man": "city_concierge",
+      "hocon": "./indore_concierge.network.json",
+      "description": "Explore the IndoreCity catalogue, show places on the map and check local weather and air quality.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Find tourist attractions in Indore.",
+        "Find hotels in Indore.",
+        "What is the latest weather?",
+        "What is the latest air quality?",
+        "Suggest places to explore considering current environmental conditions.",
+        "Show Rajwada Palace on the map.",
+        "Can you book a hotel room?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Outbound peers disabled. Bridge reads restricted by caller origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "indore_concierge",
+    "front_man": "city_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#204970"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "indore_concierge",
+        "front_man": "city_concierge",
+        "aliases": [
+          "indore_concierge",
+          "city_concierge"
+        ],
+        "url": "indore_concierge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_places",
+      "show_place",
+      "get_weather",
+      "get_aqi"
+    ]
+  }
+}

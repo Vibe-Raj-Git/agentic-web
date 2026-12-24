@@ -1,6 +1,11 @@
 // /api/aqi.js
 export default async function handler(req, res) {
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    const site = req.headers?.['sec-fetch-site'];
+    if (site && site !== 'same-origin' && site !== 'none') {
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(403).json({fallback:true});
+    }
     res.setHeader('Cache-Control', 's-maxage=1800');
 
     // Read the token from Vercel Environment Variables (SECURE)
@@ -29,11 +34,11 @@ export default async function handler(req, res) {
                 source: 'waqi'
             });
         } else {
-            console.error('WAQI API Error:', data);
+            console.error('WAQI API Error:');
             res.status(503).json({ fallback: true });
         }
     } catch (error) {
-        console.error('Failed to fetch AQI:', error);
+        console.error('Failed to fetch AQI:');
         res.status(503).json({ fallback: true });
     }
 }

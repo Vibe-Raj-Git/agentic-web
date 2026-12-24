@@ -3,14 +3,19 @@
   "version": "1.0.0",
   "description": "Indore Smart City Dashboard with Protected APIs",
   "scripts": {
-    "dev": "vercel dev",
-    "deploy": "vercel --prod"
+    "deploy": "vercel --prod",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "agent:build": "node ../agentic-web-sdk/skills/agentify-website/scripts/build_network.mjs indore_concierge.hocon --manifest agent-manifest.json",
+    "agent:check": "npm run agent:build -- --check",
+    "test:browser": "node tests/browser.mjs",
+    "agent:local": "node tests/check-local.mjs",
+    "dev:vercel": "node scripts/dev-vercel.mjs"
   },
   "engines": {
     "node": ">=18.x"
   },
-  "dependencies": {},
   "devDependencies": {
-    "vercel": "^32.0.0"
-  }
+    "vercel": "69.10.0"
+  },
+  "type": "module"
 }

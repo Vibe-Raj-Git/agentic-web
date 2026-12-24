@@ -20,3 +20,15 @@ indexcopy.html
 # Skip OS files
 .DS_Store
 Thumbs.db
+
+# Local checks and authoring files
+tests/
+README.md
+indore_concierge.hocon
+.env.*
+.env.local
+.vercel/
+scripts/
+HACKATHON_REVIEW.txt
+-files
+node_modules/

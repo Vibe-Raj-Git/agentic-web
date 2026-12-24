@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "indore_concierge",
+      "front_man": "city_concierge",
+      "aliases": [
+        "indore_concierge",
+        "city_concierge"
+      ],
+      "url": "indore_concierge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
